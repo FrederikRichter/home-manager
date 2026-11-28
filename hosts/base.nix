@@ -14,7 +14,6 @@
 
     packages = with pkgs; [
       android-tools
-      antigravity-cli
       ausweisapp
       bash
       blender

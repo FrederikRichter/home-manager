@@ -1,6 +1,7 @@
 _:
 {
   imports = [
+    ./agy.nix
     ./bluetooth.nix
     ./direnv.nix
     ./fonts.nix
