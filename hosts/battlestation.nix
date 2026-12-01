@@ -2,7 +2,7 @@
 
 let
   xiaomi = {
-    output = "DP-1";
+    output = "DP-4";
     mode = "highres";
     position = "auto";
     scale = 1;
