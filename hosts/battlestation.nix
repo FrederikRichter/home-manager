@@ -2,7 +2,7 @@
 
 let
   xiaomi = {
-    output = "DP-4";
+    output = "desc:Xiaomi Corporation Mi Monitor 5744900021637";
     mode = "highres";
     position = "auto";
     scale = 1;
