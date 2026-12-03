@@ -17,7 +17,7 @@ in
 
     config = {
       save-position-on-quit = "yes";
-      ao = "alsa";
+      ao = "pipewire";
       vo = "gpu-next";
       gpu-api = "vulkan";
       gpu-context = "waylandvk";
