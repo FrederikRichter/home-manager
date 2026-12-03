@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,11 +26,18 @@
     let
       system = "x86_64-linux";
 
+      pkgs-stable = import inputs.nixpkgs-stable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+
       overlays = with inputs; [
         helium.overlays.default
         nixvim.overlays.default
-        # patches
+        # patches & temporary pins
         (_final: prev: {
+          # Temporary pin: newest discord in nixpkgs-unstable is broken
+          discord = pkgs-stable.discord;
           hyprland = prev.hyprland.overrideAttrs (oldAttrs: {
             patches = (oldAttrs.patches or [ ]) ++ [
               ./patches/hyprland-unified-hdr-brightness.patch
