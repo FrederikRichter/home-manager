@@ -55,6 +55,7 @@
       udiskie
       unrar
       unzip
+      saleae-logic-2
       usbutils
       vlc
       wakeonlan
