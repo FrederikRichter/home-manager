@@ -43,6 +43,7 @@
       ntfs3g
       overskride
       pavucontrol
+      pi-coding-agent
       powertop
       qalculate-qt
       ripgrep
