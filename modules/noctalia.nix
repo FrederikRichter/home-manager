@@ -1,10 +1,8 @@
 { config, lib, ... }:
 {
-  # The stocks plugin (source in ./noctalia-stocks/plugin), installed into
-  # Noctalia's built-in "local" plugin source (~/.local/share/noctalia/plugins/).
+  # Noctalia's built-in "local" plugin source is (~/.local/share/noctalia/plugins/).
   # Noctalia discovers every directory there containing a plugin.toml, so no
-  # plugin source needs configuring. It is enabled and placed on the bar via
-  # the programs.noctalia.settings below.
+  # plugin source needs configuring.
   xdg.dataFile."noctalia/plugins/stocks".source = ./noctalia-stocks/plugin;
 
   programs.noctalia = {
