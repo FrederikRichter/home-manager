@@ -1,5 +1,12 @@
 { config, lib, ... }:
 {
+  # The stocks plugin (source in ./noctalia-stocks/plugin), installed into
+  # Noctalia's built-in "local" plugin source (~/.local/share/noctalia/plugins/).
+  # Noctalia discovers every directory there containing a plugin.toml, so no
+  # plugin source needs configuring. It is enabled and placed on the bar via
+  # the programs.noctalia.settings below.
+  xdg.dataFile."noctalia/plugins/stocks".source = ./noctalia-stocks/plugin;
+
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
@@ -8,6 +15,7 @@
       bar.widgets = {
         concave_edge_corners = false;
         end = [
+          "stocks"
           "sysmon"
           "notifications"
           "clipboard"
@@ -32,6 +40,9 @@
       notification.background_opacity = 1.0;
 
       osd.background_opacity = 1.0;
+
+      # Enable the local stocks plugin installed at the top of this file.
+      plugins.enabled = [ "frederik/stocks" ];
 
       shell = {
         ui_scale = 1.1;
@@ -59,6 +70,10 @@
           custom_image_colorize = true;
           glyph = "";
         };
+
+        # Bar widget provided by the frederik/stocks plugin (see
+        # ./noctalia-stocks/plugin). `type` selects the plugin entry.
+        stocks.type = "frederik/stocks:stocks";
 
         sysmon = {
           highlight_color = "primary";
