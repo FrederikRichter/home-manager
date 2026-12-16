@@ -21,6 +21,10 @@ in
 
       "gitlab_ibr gitlab.ibr.cs.tu-bs.de" = mkTuHost "gitlab.ibr.cs.tu-bs.de" {
         Port = 222;
+        AddressFamily = "inet";
+        ControlMaster = "auto";
+        ControlPath = "~/.ssh/cm-%r@%h:%p";
+        ControlPersist = "60";
       };
 
       "gitlab_rz git.rz.tu-bs.de" = mkTuHost "git.rz.tu-bs.de" { };

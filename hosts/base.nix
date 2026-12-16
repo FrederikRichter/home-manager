@@ -35,6 +35,7 @@
       libreoffice-qt
       libsecret
       lm_sensors
+      fluxer-bin
       localsend
       loupe
       nemo
