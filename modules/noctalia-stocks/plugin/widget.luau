@@ -69,12 +69,26 @@ local function render()
 
   if quote == nil then
     barWidget.setText(entry.label .. " …")
+    barWidget.setColor("on_surface") -- no colour until a price is loaded
     return
   end
 
   barWidget.setText(string.format("%s $%s %s", entry.label, format.price(quote.price), format.change(quote.change)))
   -- Colour the text itself so the day's direction is visible at a glance.
   barWidget.setColor(quote.change >= 0 and "#a6da95" or "#ed8796", "script")
+end
+
+-- True once every symbol has a price. Until then update() retries every
+-- minute instead of every 5 hours: Noctalia starts on boot, often before
+-- the network/DNS is up, and a failed first fetch would otherwise leave
+-- the widget blank (and uncoloured) for 5 hours.
+local function allLoaded()
+  for i = 1, #SYMBOLS do
+    if prices[i] == nil then
+      return false
+    end
+  end
+  return true
 end
 
 -- Fetch one symbol from Yahoo Finance and store its price + daily change.
@@ -112,6 +126,11 @@ local function fetchSymbol(index, entry)
     end
 
     prices[index] = { price = price, change = change or 0 }
+    if allLoaded() then
+      -- Back to the normal 5-hour cadence right away, no need to wait
+      -- for the next (retry) tick.
+      noctalia.setUpdateInterval(refreshSeconds * 1000)
+    end
     render()
   end)
 end
@@ -132,11 +151,11 @@ local function cycle(step)
   render()
 end
 
--- Called by Noctalia every refreshSeconds, starting with one tick right
--- after the widget loads (i.e. when Noctalia starts). The interval is
--- (re)declared here because setUpdateInterval can be changed at runtime.
+-- Called by Noctalia starting with one tick right after the widget loads
+-- (i.e. when Noctalia starts). While any price is still missing, tick (and
+-- retry) every minute; once everything loaded, every 5 hours.
 function update()
-  noctalia.setUpdateInterval(refreshSeconds * 1000)
+  noctalia.setUpdateInterval(allLoaded() and refreshSeconds * 1000 or 60 * 1000)
   fetchAll()
 end
 
