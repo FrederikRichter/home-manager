@@ -101,7 +101,7 @@ local function fetchHistory()
     end
 
     if #prices < 2 then
-      -- e.g. ANTH.PVT, Yahoo's private-company quote, has a single point.
+      -- e.g. a symbol that had no trading in the selected range.
       closes = nil
       status = "No price history available for " .. current.label
     else

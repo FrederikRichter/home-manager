@@ -8,8 +8,12 @@
 --
 -- Prices come from Yahoo Finance's public chart endpoint (no API key):
 --   https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=5d
--- Anthropic is a private company, so ANTH.PVT is Yahoo's private-company
--- quote for it. It updates rarely and can be stale, unlike the other two.
+-- Anthropic used to be tracked via ANTH.PVT, Yahoo's private-company quote,
+-- but that only ever returned a single (stale) point, so the history panel
+-- had nothing to plot. Anthropic listed on NASDAQ as ANT on 2026-11-19, and
+-- Yahoo serves full intraday/daily history for ANT, so use that instead.
+-- Caveat: ANT's history only goes back to that IPO, so ranges longer than
+-- the time since the IPO are clamped by Yahoo to what exists.
 
 local format = require("./lib/format.luau")
 
@@ -17,7 +21,7 @@ local format = require("./lib/format.luau")
 -- displayed in the bar; `symbol` is the Yahoo Finance ticker.
 local SYMBOLS = {
   { label = "NVDA",  symbol = "NVDA" },
-  { label = "ANTHR", symbol = "ANTH.PVT" }, -- Anthropic (private company quote)
+  { label = "ANT",   symbol = "ANT" },      -- Anthropic, PBC (NASDAQ, IPO 2026-11-19)
   { label = "BTC",   symbol = "BTC-USD" },
 }
 
