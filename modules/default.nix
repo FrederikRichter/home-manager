@@ -3,6 +3,7 @@ _:
   imports = [
     ./agy.nix
     ./bluetooth.nix
+    ./codex.nix
     ./direnv.nix
     ./fonts.nix
     ./foot.nix
