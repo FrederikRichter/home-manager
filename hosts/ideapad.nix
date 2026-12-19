@@ -119,6 +119,7 @@ in
 
     programs.mpv.config.hwdec = "vulkan";
     programs.foot.settings.main.font = lib.mkForce "monospace:size=12";
+    programs.noctalia.settings.bar.widgets.font_scale = 0.75;
   };
 }
 
