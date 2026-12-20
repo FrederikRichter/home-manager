@@ -19,6 +19,7 @@
       blender
       btop
       bubblewrap
+      codex
       coreutils
       dconf
       discord
